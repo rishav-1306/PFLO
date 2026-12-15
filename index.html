@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.RISHAV SINGH | SDE & AI/ML DEVELOPER</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Big+Shoulders+Display:wght@700;900&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Re-Engineered Brutalist Palette: Crimson Red, Onyx Black, and Industrial Cream */
+        :root {
+            --bg-dark: #0b0c10;          /* Deep Onyx Black */
+            --bg-surface: #1f2833;       /* Charcoal Slate Dark */
+            --text-light: #fcfaf6;       /* Industrial Paper Cream */
+            --text-dark: #0b0c10;        /* Solid Black Contrast */
+            --accent-red: #e61919;       /* Vivid Engine Red from _ (11).jpeg */
+            --accent-bright-green: #2ec4b6; 
+            --bg-paper: #fcfaf6;         /* Clean Cream Paper Base */
+            --border-thick: 5px solid #0b0c10;
+            --border-thin: 1px solid rgba(252, 250, 246, 0.15);
+            --glow-red: 0 0 25px rgba(230, 25, 25, 0.4);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --dock-bg: rgba(31, 40, 51, 0.85);
+        }
+
+        /* Dynamic Light Mode Inversion Matrix Mapping */
+        body.light-mode-active {
+            --bg-dark: #fcfaf6;
+            --bg-surface: #eae6df;
+            --text-light: #0b0c10;
+            --text-dark: #fcfaf6;
+            --border-thin: 1px solid rgba(11, 12, 16, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Web Scrollbar Infrastructure */
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-red);
+            border: 2px solid var(--bg-dark);
+        }
+        ::selection {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Ambient Performance Matrix Canvas Background */
+        .matrix-bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.04;
+        }
+
+        /* Experiential Custom Fluid Cursor System Styles */
+        .custom-cursor-dot, .custom-cursor-circle {
+            position: fixed;
+            top: 0; left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+        .custom-cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: #ffffff;
+        }
+        .custom-cursor-circle {
+            width: 26px;
+            height: 26px;
+            border: 2px solid #ffffff;
+            transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease, background 0.3s ease;
+        }
+
+        /* Performance Monitoring Hub UI Component */
+        .sys-perf-dashboard {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(11, 12, 16, 0.9);
+            border: 1px solid rgba(230, 25, 25, 0.3);
+            padding: 10px 14px;
+            font-size: 0.65rem;
+            color: var(--accent-red);
+            z-index: 999;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            pointer-events: none;
+        }
+
+        .editorial-grid {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Slide Signature Branding Stamp Element */
+        .slide-signature-stamp {
+            position: absolute;
+            bottom: 25px;
+            right: 40px;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            opacity: 0.35;
+            text-transform: uppercase;
+            color: var(--text-light);
+            pointer-events: none;
+            font-family: 'Space Mono', monospace;
+            border-bottom: 1px solid var(--accent-red);
+            padding-bottom: 2px;
+        }
+        .paper-section .slide-signature-stamp {
+            color: var(--text-dark);
+        }
+
+        /* Floating Elegant Thematic Capsule Dock Menu Layout */
+        .interactive-nav-dock {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dock-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            border-radius: 100px;
+            z-index: 1000;
+            gap: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+        
+        .dock-link, .dock-toggle-btn {
+            font-family: 'Cinzel', serif;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition-smooth);
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            cursor: none;
+            border-radius: 30px;
+            position: relative;
+            opacity: 0.85;
+        }
+        
+        .dock-link:hover, .dock-toggle-btn:hover {
+            opacity: 1;
+            color: var(--accent-red);
+            background: rgba(255, 255, 255, 0.05);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Center Core Geometric Hub Sigil */
+        .hallows-core {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            position: relative;
+            cursor: none;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hallows-core svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--accent-red);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 8px var(--glow-red));
+            transition: filter 0.3s ease;
+        }
+        .hallows-core:hover {
+            transform: scale(1.1) rotate(180deg);
+        }
+        .hallows-core:hover svg {
+            filter: drop-shadow(0 0 14px var(--accent-red));
+        }
+
+        /* Technical Label Stamp System */
+        .dossier-stamp {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            text-shadow: var(--glow-red);
+        }
+
+        /* Large Display Typography */
+        .huge-title {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: clamp(3.5rem, 11vw, 8rem);
+            line-height: 0.8;
+            color: var(--text-light);
+            letter-spacing: -2px;
+            position: relative;
+        }
+
+        /* Structural Layout Sections */
+        section {
+            padding: 9rem 0;
+            border-bottom: 1px solid var(--border-thin);
+            position: relative;
+            z-index: 2;
+        }
+
+        .paper-section {
+            background-color: var(--bg-paper);
+            color: var(--text-dark);
+            border-bottom: none;
+            position: relative;
+        }
+
+        body.light-mode-active .paper-section {
+            background-color: var(--bg-surface);
+            color: var(--text-light);
+        }
+
+        /* Kinetic Tape Effect for Section Transitions */
+        .brutal-tape {
+            background: var(--accent-red);
+            color: #ffffff;
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: 900;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            border-top: 3px solid #000;
+            border-bottom: 3px solid #000;
+            display: flex;
+            position: relative;
+            z-index: 9;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .paper-section .huge-title {
+            color: #0b0c10 !important;
+            background: none !important;
+            -webkit-text-fill-color: initial !important;
+        }
+        body.light-mode-active .paper-section .huge-title {
+            color: var(--text-light) !important;
+        }
+
+        /* Hero Split Screen Layout */
+        .split-hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            min-height: 100vh;
+            align-items: center;
+            gap: 60px;
+            padding: 80px 0;
+        }
+
+        /* Image Placeholder Frames */
+        .hero-image-frame {
+            position: relative;
+            border: 4px solid var(--accent-red);
+            height: 75vh;
+            background: #111;
+            overflow: hidden;
+            box-shadow: 20px 20px 0px rgba(230, 25, 25, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+        .hero-image-frame:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 25px 25px 0px rgba(230, 25, 25, 0.25);
+        }
+
+        .hero-image-frame::after {
+            content: '';
+            font-size: 0.75rem;
+            color: var(--accent-red);
+            opacity: 0.7;
+            text-align: center;
+            padding: 20px;
+            letter-spacing: 2px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Dynamic Asset Barcode Element */
+        .barcode-deco {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            width: 80px;
+            height: 30px;
+            background: linear-gradient(90deg, #e61919 5%, transparent 5%, transparent 15%, #e61919 15%, #e61919 25%, transparent 25%, transparent 30%, #e61919 30%, #e61919 55%, transparent 55%, transparent 60%, #e61919 60%);
+            opacity: 0.4;
+        }
+
+        .hero-image-frame img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.15);
+        }
+
+        /* High-Density Index Box */
+        .toc-box {
+            background: var(--bg-surface);
+            color: var(--text-light);
+            padding: 45px;
+            border-left: 5px solid var(--accent-red);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-top: 3.5rem;
+            position: relative;
+        }
+
+        .toc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-thin);
+            text-decoration: none;
+            color: inherit;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+        }
+
+        .toc-row:hover {
+            color: var(--accent-red);
+            padding-left: 20px;
+            background: rgba(230, 25, 25, 0.03);
+        }
+
+        .toc-num {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 2.2rem;
+            color: var(--accent-red);
+        }
+
+        /* About Block Structural Layout */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 0.75fr 1.25fr;
+            gap: 70px;
+            margin-top: 5rem;
+        }
+
+        .profile-card-brutal {
+            border: var(--border-thick);
+            background: #fff;
+            padding: 25px;
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.8);
+            transition: var(--transition-smooth);
+        }
+        body.light-mode-active .profile-card-brutal {
+            background: var(--bg-surface);
+            border-color: var(--text-light);
+        }
+        .profile-card-brutal:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 22px 22px 0px rgba(0,0,0,0.9);
+        }
+
+        .profile-img-container {
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+            border: 4px solid #000;
+            margin-bottom: 1.5rem;
+            background: #e2dfd9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        body.light-mode-active .profile-img-container {
+            border-color: var(--text-light);
+        }
+
+        .profile-img-container::after {
+            content: '[ IMG_0895.JPG SYSTEM_FOOTPRINT_HOLDER ]';
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.6);
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        .profile-img-container img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Bento-Style Skill Grid Layout & Perspective setup */
+        .skills-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(140px, auto);
+            gap: 16px;
+            margin-top: 2.5rem;
+            perspective: 1000px;
+        }
+
+        .bento-tile {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-thin);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .bento-tile.large-2x2 {
+            grid-column: span 2;
+            grid-row: span 2;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(31, 40, 51, 0.5) 100%);
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .bento-tile.wide-2x1 {
+            grid-column: span 2;
+        }
+
+        .bento-tile:hover {
+            border-color: var(--accent-red);
+            box-shadow: var(--glow-red);
+        }
+
+        .bento-tile.large-2x2:hover {
+            border-color: var(--text-light);
+            box-shadow: 0 0 25px rgba(252, 250, 246, 0.15);
+        }
+
+        .bento-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            transform: translateZ(20px);
+        }
+
+        .bento-icon-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+        }
+
+        .bento-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .bento-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .bento-icon i {
+            font-size: 2.2rem;
+            color: var(--accent-red);
+        }
+
+        .bento-tag {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            background: rgba(230, 25, 25, 0.08);
+            padding: 4px 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .bento-tile.large-2x2 .bento-tag {
+            color: var(--text-light);
+            background: rgba(252, 250, 246, 0.08);
+        }
+
+        .eeg-wave-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .bento-tile:hover .eeg-wave-canvas {
+            opacity: 0.55;
+        }
+
+        .bento-title-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1.5rem;
+            transform: translateZ(25px);
+            z-index: 2;
+            color: #ffffff !important; 
+            display: block;            
+        }
+
+        .bento-desc {
+            font-size: 0.85rem;
+            color: rgba(252, 250, 246, 0.65)     !important; 
+            margin-top: 8px;
+            transform: translateZ(15px);
+            z-index: 2;
+        }
+
+        body.light-mode-active .bento-desc {
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        /* Company Brand Identity Rows */
+        .company-header-block {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo-holder {
+            width: 140px;
+            height: 50px;
+            background: #ffffff;
+            border-radius: 4px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            border: 2px solid transparent;
+        }
+        .brand-logo-holder:hover {
+            border-color: var(--accent-red);
+            transform: scale(1.05);
+        }
+
+        .brand-logo-holder.pure-white {
+            background: #ffffff !important;
+        }
+
+        .brand-logo-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Project & Stacking Infrastructure */
+        .wiki-link {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 2px dashed var(--accent-red);
+            transition: all 0.2s ease;
+        }
+
+        .wiki-link:hover {
+            color: var(--accent-red);
+            border-bottom-style: solid;
+        }
+
+        .project-link-anchor {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid var(--accent-red);
+            padding: 10px 22px;
+            transition: var(--transition-smooth);
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-link-anchor:hover {
+            background: var(--accent-red);
+            color: white;
+            box-shadow: var(--glow-red);
+            transform: translate(-2px, -2px);
+        }
+
+        /* Engine Timeline Architecture System */
+        .engine-timeline-container {
+            position: relative;
+            margin-top: 6rem;
+            padding: 40px 0;
+        }
+
+        .engine-timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 120px;
+            background: var(--accent-red);
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .engine-node {
+            display: grid;
+            grid-template-columns: 1fr 120px 1fr;
+            align-items: center;
+            margin-bottom: 140px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .engine-content-lane {
+            padding: 0 40px;
+        }
+        .engine-node:nth-child(even) .engine-content-lane {
+            grid-column-start: 3;
+        }
+        .engine-node:nth-child(odd) .engine-content-lane {
+            grid-column-start: 1;
+            text-align: right;
+        }
+
+        .engine-year-block {
+            grid-column-start: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-weight: 900;
+            font-size: 3.5rem;
+            color: #ffffff;
+            line-height: 0.85;
+            text-align: center;
+            user-select: none;
+            height: 140px;
+            position: relative;
+        }
+        .engine-year-block span {
+            display: block;
+            position: relative;
+            z-index: 3;
+        }
+
+        .timeline-spine-logo {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 2px solid var(--accent-red);
+        }
+        .timeline-spine-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .logo-pos-accenture {
+            top: -55px;
+        }
+        .logo-pos-fox {
+            bottom: -55px;
+        }
+
+        .engine-title-header {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.2rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .engine-title-header span {
+            color: var(--accent-red);
+            display: block;
+        }
+        .engine-node:nth-child(odd) .engine-title-header span {
+            color: var(--text-light);
+        }
+
+        .engine-text-description {
+            font-size: 1.05rem;
+            opacity: 0.85;
+            max-width: 480px;
+            display: inline-block;
+        }
+        .engine-node:nth-child(odd) .engine-text-description {
+            text-align: justify;
+            text-align-last: right;
+        }
+        .engine-node:nth-child(even) .engine-text-description {
+            text-align: justify;
+        }
+
+        .highlighted-accenture-card {
+            border: 3px dashed var(--accent-red);
+            padding: 25px;
+            background: rgba(230, 25, 25, 0.03);
+            box-shadow: 0 20px 40px rgba(230, 25, 25, 0.05);
+            display: inline-block;
+            text-align: right;
+        }
+
+        .override-white-card {
+            background: #ffffff !important;
+            color: #0b0c10 !important;
+            border: 4px solid var(--accent-red);
+            padding: 30px !important;
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.15);
+        }
+        .override-white-card .engine-title-header, 
+        .override-white-card .engine-text-description,
+        .override-white-card .brand-logo-holder h4 {
+            color: #0b0c10 !important;
+        }
+
+        .projects-stack {
+            margin-top: 5rem;
+        }
+
+        .project-editorial-row {
+            display: grid;
+            grid-template-columns: 0.4fr 1.4fr 0.8fr;
+            border-bottom: 2px solid var(--border-thin);
+            padding: 4rem 0;
+            align-items: top;
+            gap: 40px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-editorial-row:hover {
+            background: rgba(255,255,255,0.01);
+            border-bottom-color: var(--accent-red);
+        }
+
+        .agent-pipeline-tracer {
+            font-size: 0.75rem;
+            font-family: 'Space Mono', monospace;
+            background: #040d13;
+            border: 1px solid rgba(230, 25, 25, 0.25);
+            padding: 14px;
+            color: #2ec4b6;
+            margin-top: 15px;
+            width: 100%;
+            max-width: 580px;
+            min-height: 52px;
+            display: none;
+            white-space: pre-wrap;
+        }
+
+        .p-num {
+            font-family: 'Big Shoulders Display', sans-serif;
+            font-size: 4rem;
+            color: var(--accent-red);
+            line-height: 0.9;
+            font-weight: 900;
+        }
+
+        .p-title {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            letter-spacing: -1px;
+        }
+
+        .p-details li {
+            margin-bottom: 0.6rem;
+            list-style-type: square;
+            margin-left: 20px;
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        .terminal-block {
+            margin-top: 2rem;
+            background: #040d13;
+            padding: 18px 24px;
+            border: 1px solid rgba(252, 250, 246, 0.05);
+            border-left: 4px solid var(--accent-red);
+            font-size: 0.9rem;
+            color: #5eff5e;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        /* High-Density Tables */
+        .brutal-table {
+            width: 100%;
+            margin-top: 5rem;
+            border-collapse: collapse;
+        }
+
+        .brutal-table tr {
+            border-bottom: 1px solid var(--border-thin);
+            transition: var(--transition-smooth);
+        }
+        .brutal-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .paper-section .brutal-table tr {
+            border-color: rgba(0, 0, 0, 0.15);
+            color: var(--text-dark);
+        }
+        body.light-mode-active .paper-section .brutal-table tr {
+            color: var(--text-light);
+            border-color: var(--border-thin);
+        }
+        .paper-section .brutal-table tr:hover {
+            background: rgba(0,0,0,0.02);
+        }
+
+        .brutal-table td {
+            padding: 30px 20px;
+            font-size: 1.1rem;
+            vertical-align: top;
+        }
+
+        .rank-cell {
+            white-space: nowrap; 
+            font-family: 'Big Shoulders Display', sans-serif; 
+            font-size: 2rem; 
+            font-weight: 900;
+        }
+
+        .brutal-table tr:first-child {
+            border-top: 4px solid var(--accent-red);
+            font-weight: 700;
+            background: rgba(255,255,255,0.03);
+        }
+        .paper-section .brutal-table tr:first-child {
+            border-top: 4px solid var(--text-dark);
+            background: rgba(0,0,0,0.03);
+        }
+        body.light-mode-active .paper-section .brutal-table tr:first-child {
+            border-top: 4px solid var(--text-light);
+        }
+
+        /* Creative Contact Section Framework */
+        .contact-box-layout {
+            background: var(--bg-surface);
+            color: var(--text-light);
+            padding: 75px;
+            border-left: 5px solid var(--accent-red);
+            margin-top: 5rem;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .contact-box-layout::before {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, transparent 20%, rgba(230, 25, 25, 0.03) 21%, transparent 25%);
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Ccircle cx="50" cy="50" r="40" stroke="rgba(230,25,25,0.04)" stroke-width="1" fill="none"/%3E%3Cpath d="M50 0 L50 100 M0 50 L100 50 M15 15 L85 85 M15 85 L85 15" stroke="rgba(230,25,25,0.02)" stroke-width="1"/%3E%3Ccircle cx="50" cy="50" r="20" stroke="rgba(230,25,25,0.04)" stroke-width="0.5" fill="none"/%3E%3C/svg%3E');
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .secure-link-grid {
+            margin-top: 3.5rem; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 24px;
+        }
+
+        .mask-link-card {
+            border: 1px solid var(--border-thin);
+            background: rgba(4, 13, 19, 0.4);
+            padding: 24px;
+            display: block;
+            text-decoration: none;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            will-change: transform;
+        }
+
+        .mask-link-card:hover {
+            border-color: var(--accent-red);
+            background: rgba(230, 25, 25, 0.02);
+        }
+
+        .mask-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            opacity: 0.5;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .mask-display-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .mask-display-text i {
+            color: var(--accent-red);
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .mask-link-card:hover .mask-display-text i {
+            transform: translateX(5px) rotate(-45deg);
+        }
+
+        .wa-brutal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #25D366; 
+            color: #ffffff;
+            padding: 22px 45px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 3.5rem;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+            border: 3px solid #25D366;
+            transition: var(--transition-smooth);
+        }
+
+        .wa-brutal-btn i.fa-whatsapp {
+            font-size: 1.6rem;
+            animation: waPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes waPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); text-shadow: 0 0 10px rgba(255,255,255,0.6); }
+        }
+
+        .wa-brutal-btn:hover {
+            background: transparent;
+            color: #25D366;
+            border-color: #25D366;
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Responsive Logic */
+        @media (max-width: 1200px) {
+            .skills-bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .engine-timeline-container::before {
+                left: 40px;
+                width: 60px;
+            }
+            .engine-node {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-bottom: 80px;
+            }
+            .engine-year-block {
+                grid-column-start: 1;
+                align-items: flex-start;
+                padding-left: 90px;
+                height: auto;
+                font-size: 2.5rem;
+            }
+            .timeline-spine-logo {
+                left: 48px !important;
+            }
+            .logo-pos-accenture {
+                top: -30px;
+            }
+            .logo-pos-fox {
+                top: auto;
+                bottom: -30px;
+            }
+            .engine-content-lane {
+                grid-column-start: 1 !important;
+                padding-left: 90px !important;
+                text-align: left !important;
+            }
+            .engine-node:nth-child(odd) .engine-text-description {
+                text-align: left;
+            }
+            .highlighted-accenture-card {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .split-hero, .about-layout, .project-editorial-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-image-frame {
+                height: 50vh;
+                margin-top: 2rem;
+            }
+            .project-editorial-row {
+                padding: 3rem 0;
+            }
+            .project-editorial-row div:last-child {
+                text-align: left !important;
+                margin-top: 1rem;
+            }
+            .company-header-block {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .interactive-nav-dock {
+                width: 92%;
+                justify-content: space-around;
+                padding: 8px;
+                bottom: 15px;
+                gap: 4px;
+            }
+            .dock-link {
+                padding: 8px 10px;
+                font-size: 0.85rem;
+            }
+            .hallows-core {
+                margin: 0 4px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .skills-bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .bento-tile.large-2x2, .bento-tile.wide-2x1 {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .brutal-table td {
+                padding: 15px 10px;
+                font-size: 0.9rem;
+            }
+            .rank-cell {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas class="matrix-bg-canvas" id="matrixCanvas"></canvas>
+
+    <div class="custom-cursor-dot" id="cursorDot"></div>
+    <div class="custom-cursor-circle" id="cursorCircle"></div>
+
+    <div class="sys-perf-dashboard">
+        <div>SYS_STATUS: ACTIVE</div>
+        <div>PIPELINE_FPS: <span id="fpsDisplay">60</span></div>
+        <div>EXEC_LATENCY: 12ms</div>
+    </div>
+
+    <nav class="interactive-nav-dock">
+        <a href="#about" class="dock-link">Intel</a>
+        <a href="#experience" class="dock-link">Timeline</a>
+        
+        <div class="hallows-core" title="I Solemnly Swear That I Am Up To No Good">
+            <svg viewBox="0 0 100 100">
+                <polygon points="50,15 15,80 85,80"/>
+                <circle cx="50" cy="58" r="22"/>
+                <line x1="50" y1="15" x2="50" y2="80"/>
+            </svg>
+        </div>
+
+        <a href="#projects" class="dock-link">Builds</a>
+        <a href="#education" class="dock-link">Academics</a>
+        <button class="dock-toggle-btn" id="themeToggleMatrix">Matrix</button>
+    </nav>
+
+    <header class="editorial-grid section">
+        <div class="split-hero">
+            <div>
+                <span class="sentinel-stamp">.RISHAV//SYS_ENGINEER_RESUME//</span>
+                <h1 class="huge-title" data-scramble>RISHAV<br><span style="color:var(--accent-red)">RAJVANSH</span><br>SINGH</h1>
+                
+                <p style="margin-top: 2.5rem; max-width: 700px; font-size: 1.15rem; opacity: 0.75; text-align: justify;">
+                    [CORE PROFILE] // An AI/ML Developer focused on Software Engineering, Artificial Intelligence, and Computer Vision. I enjoy transforming complex engineering problems into scalable software solutions—from industrial AI inspection systems and desktop applications to full-stack web platforms. My work emphasizes clean architecture, performance, testing, and creating technology that delivers measurable impact.
+                </p>
+
+                <div class="terminal-block">
+                    rishav@1306-sentinel:~$ ./run-inference --pipeline=realtime --accelerate=true <span class="blink">_</span>
+                </div>
+                
+                <div class="toc-box">
+                    <span class="sentinel-stamp" style="color:#fff">.DOCUMENT INDEX LAYOUT</span>
+                    <a href="#about" class="toc-row"><span class="toc-num">01.</span> <span>THE PROFILE INTEL</span></a>
+                    <a href="#experience" class="toc-row"><span class="toc-num">02.</span> <span>PROFESSIONAL TIMELINE</span></a>
+                    <a href="#projects" class="toc-row"><span class="toc-num">03.</span> <span>SELECTED TECH BUILDS</span></a>
+                    <a href="#education" class="toc-row"><span class="toc-num">04.</span> <span>ACADEMIC EVALUATION</span></a>
+                </div>
+            </div>
+            <div class="hero-image-frame">
+                <div class="barcode-deco"></div>
+                <img src="IMG_001.jpeg" alt="Rishav Silhouette">
+            </div>
+        </div>
+        <div class="slide-signature-stamp">.RISHAV // SYS_AUTH</div>
+    </header>
+
+    <div class="brutal-tape">
+        <div class="marquee-content">
+            ✦ SOFTWARE ENGINEERING ✦ ARTIFICIAL INTELLIGENCE ✦ COMPUTER VISION ✦ SCALABLE SYSTEM DESIGN ✦ REAL-WORLD AI ✦ MACHINE LEARNING ✦
+        </div>
+        <div class="marquee-content">
+            ✦ SOFTWARE ENGINEERING ✦ ARTIFICIAL INTELLIGENCE ✦ COMPUTER VISION ✦ SCALABLE SYSTEM DESIGN ✦ REAL-WORLD AI ✦ MACHINE LEARNING ✦
+        </div>
+    </div>
+
+    <section id="about" class="paper-section">
+        <div class="editorial-grid">
+            <span class="dossier-stamp" style="color: var(--text-dark)">.SYS RECORD 01</span>
+            <h2 class="huge-title" data-scramble>.ABOUT ME</h2>
+            
+            <div class="about-layout">
+                <div class="profile-card-brutal">
+                    <div class="profile-img-container">
+                        <img src="IMG_002.png" alt="Rishav Singh Portrait Image">
+                    </div>
+                    <p style="font-weight: 900; text-transform: uppercase; font-size: 0.9rem; color: var(--text-dark);">AI INTEGRATION ENGINEER</p>
+                    <p style="font-size: 0.85rem; color: #000000; margin-top: 5px;"><span style="color: #000000 !important; font-style: italic; font-weight: 700;">B.Tech in Computer Science and Engineering</span> .
+                    <span style="opacity: 0.8;">
+                   <br></br>     import time
+<br></br> print("Developer detected: Software Engineer & AI/ML Specialist.")
+<br></br> print("Scanning neural networks for missing semicolons and broken logic...")
+print("Overfitting model on local hardware... GPU is currently crying.")
+print("Training failed: Loss function reached infinity. Commencing panic.")
+print("CRITICAL ERROR: High concentration of bad decisions detected.")
+time.sleep(1)
+print("Purging system memory... (and your unsaved budget report).")
+time.sleep(1)
+print("Downloading 16GB of extra RAM from sketchy website...")
+time.sleep(1)
+print("Deleting System32 to free up disk space...")
+time.sleep(1)
+print("Installing 4,000 unwanted updates...")
+time.sleep(1)
+print("Reboot complete. Computer is now 4% slower. Enjoy!")
+                    </span>
+                    </p>
+                </div>
+                <div>
+                    <h3 style="font-family: 'Archivo Black', sans-serif; font-size: 2.2rem; text-transform: uppercase; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -1px;">
+                        Designing scalable software and AI solutions for real-world production environments.
+                    </h3>
+                    <p style="font-size: 1.15rem; opacity: 0.85; text-align: justify;">
+                        Engineering software at the intersection of scalable systems and artificial intelligence. Backed by strong computer science fundamentals, production software engineering practices, and hands-on experience building AI-driven applications for real-world environments.
+                    </p>
+
+                    <span class="dossier-stamp" style="color: var(--text-dark); margin-top: 3.5rem;">.RESTORED TECHNICAL INDEX MAP</span>
+                    
+                    <div class="skills-bento-grid">
+                        
+                        <a href="https://en.wikipedia.org/wiki/Python_(programming_language)" target="_blank" class="bento-tile large-2x2 dynamic-tilt">
+                            <div class="bento-header">
+                                <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo"></div>
+                                <span class="bento-tag">Primary Stack</span>
+                            </div>
+                            <div>
+                                <h4 class="bento-title-label">Python / Java Core</h4>
+                                <p class="bento-desc">Building resilient software through modern programming practices, efficient algorithms, and modular system design.</p>
+                            </div>
+                        </a>
+
+                        <a href="https://en.wikipedia.org/wiki/TensorFlow" target="_blank" class="bento-tile large-2x2 dynamic-tilt" id="eegBentoCard">
+                            <canvas class="eeg-wave-canvas" id="eegCanvas"></canvas>
+                            <div class="bento-header">
+                                <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow logo"></div>
+                                <span class="bento-tag">AI/ML Core</span>
+                            </div>
+                            <div>
+                                <h4 class="bento-title-label">TensorFlow / Computer Vision</h4>
+                                <p class="bento-desc">Engineering robust AI solutions with neural networks, computer vision, and production deployment.</p>
+                            </div>
+                        </a>
+
+                        <a href="https://en.wikipedia.org/wiki/JavaScript" target="_blank" class="bento-tile dynamic-tilt">
+                            <div class="bento-header">
+                                <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo"></div>
+                            </div>
+                            <h4 class="bento-title-label" style="font-size:0.9rem;">JavaScript</h4>
+                        </a>
+
+                        <a href="https://en.wikipedia.org/wiki/React_(software)" target="_blank" class="bento-tile dynamic-tilt">
+                            <div class="bento-header">
+                                <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo"></div>
+                            </div>
+                            <h4 class="bento-title-label" style="font-size:0.9rem;">React Engine</h4>
+                        </a>
+
+                        <a href="https://en.wikipedia.org/wiki/Node.js" target="_blank" class="bento-tile dynamic-tilt">
+                            <div class="bento-header">
+                                <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js logo"></div>
+                            </div>
+                            <h4 class="bento-title-label" style="font-size:0.9rem;">Node.js API</h4>
+                        </a>
+
+                        <a href="https://en.wikipedia.org/wiki/Next.js" target="_blank" class="bento-tile dynamic-tilt">
+                            <div class="bento-header">
+                                <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js logo" style="filter: invert(1);"></div>
+                            </div>
+                            <h4 class="bento-title-label" style="font-size:0.9rem;">Next.js Framework</h4>
+                        </a>
+
+                        <a href="https://en.wikipedia.org/wiki/Django_(web_framework)" target="_blank" class="bento-tile wide-2x1 dynamic-tilt">
+                            <div class="bento-header">
+                                <div class="bento-icon-container">
+                                    <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django logo"></div>
+                                    <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask logo" style="filter: invert(1);"></div>
+                                    <div class="bento-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/streamlit/streamlit-original.svg" alt="Streamlit logo"></div>
+                                </div>
+                                <span class="bento-tag">Web Development</span>
+                            </div>
+                            <h4 class="bento-title-label" style="font-size:1rem;">Django / Flask / Streamlit Stack</h4>
+                        </a>
+
+                        <a href="https://en.wikipedia.org/wiki/Machine_learning" target="_blank" class="bento-tile wide-2x1 dynamic-tilt">
+                            <div class="bento-header">
+                                <div class="bento-icon"><i class="fas fa-robot"></i></div>
+                                <span class="bento-tag">Deep Architecture</span>
+                            </div>
+                            <h4 class="bento-title-label" style="font-size:1rem;">Distributed ML Systems</h4>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-signature-stamp">.RISHAV // SYS_AUTH</div>
+    </section>
+
+    <section id="experience" class="editorial-grid">
+        <span class="dossier-stamp">.SYS RECORD 02</span>
+        <h2 class="huge-title" data-scramble>.TIMELINE</h2>
+
+        <div class="engine-timeline-container">
+            
+            <div class="engine-node">
+                <div class="engine-content-lane">
+                    <div class="highlighted-accenture-card">
+                        <span class="dossier-stamp">.ENTERPRISE CRITICAL INJECT</span>
+                        <h3 class="engine-title-header">SDE INTERN<span><a href="https://www.instagram.com/rsb_global" class="wiki-link" target="_blank" style="color:var(--accent-red);">RSB GLOBAL</a></span></h3>
+                        <div class="engine-text-description">
+                           Developing enterprise-grade offline desktop applications and network-deployed printing solutions. Engineering modular software architectures, streamlining industrial workflows, and delivering production-ready, high-performance systems across organizational infrastructure.
+                        </div>
+                    </div>
+                </div>
+                <div class="engine-year-block">
+                    <div class="timeline-spine-logo logo-pos-accenture" style="width: 48px; height: 48px; padding: 3px; overflow: hidden;">
+                        <img src="rsb-logo.png" alt="RSB Global Icon Map" style="transform: scale(1.08);">
+                    </div>
+                    <span>20</span><span>26</span>
+                </div>
+                <div></div>
+            </div>
+
+            <div class="engine-node">
+                <div></div>
+                <div class="engine-year-block">
+                    <div class="timeline-spine-logo logo-pos-fox" style="width: 56px; height: 56px; padding: 2px; overflow: hidden;">
+                        <img src="tata-steel-logo.png" alt="Tata Steel Ltd Icon Map" style="transform: scale(1.25);">
+                    </div>
+                    <span>20</span><span>26</span>
+                </div>
+                <div class="engine-content-lane">
+                    <div class="override-white-card dynamic-tilt">
+                        <span class="dossier-stamp" style="color:var(--accent-red)">.MODEL INFERENCE MATRIX RUN</span>
+                        <h3 class="engine-title-header">AI/ML INTERN<span><a href="https://en.wikipedia.org/wiki/Fox_Trading_Solutions" class="wiki-link" target="_blank" style="color:var(--bg-dark); border-color:var(--bg-dark);">TATA STEEL LTD</a></span></h3>
+                        <div class="engine-text-description">
+                            Developed end-to-end computer vision pipelines for automated steel defect detection and classification. Engineered optimized data processing and inference workflows for near real-time analysis while enhancing model reliability through iterative validation, testing, and architecture refinement.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="engine-node">
+                <div class="engine-content-lane">
+                    <span class="dossier-stamp">.REAL TIME COMPONENT INFRA</span>
+                    <h3 class="engine-title-header">MERN STACK INTERN<span>CODTECH IT SOLUTIONS</span></h3>
+                    <div class="engine-text-description">
+                        Engineered real-time collaboration platforms and interactive web applications using modular architectures. Improved application responsiveness, streamlined client-server synchronization, and delivered production-ready software through continuous testing and optimization.
+                    </div>
+                    <div style="margin-top:15px;">
+                        <a href="https://github.com/rishav-1306" target="_blank" class="project-link-anchor">
+                            Live Sites Production
+                        </a>
+                    </div>
+                </div>
+                <div class="engine-year-block">
+                    <div class="timeline-spine-logo logo-pos-accenture" style="width: 52px; height: 52px; padding: 2px; overflow: hidden;">
+                        <img src="codtech-logo.png" alt="Codtech IT Solutions Icon Map" style="transform: scale(1.15);">
+                    </div>
+                    <span>20</span><span>25</span>
+                </div>
+                <div></div>
+            </div>
+
+        </div>
+        <div class="slide-signature-stamp">.RISHAV // SYS_AUTH</div>
+    </section>
+
+    <section id="projects" class="editorial-grid">
+        <span class="dossier-stamp">.SYS RECORD 03</span>
+        <h2 class="huge-title" data-scramble>.BUILDS</h2>
+
+        <div class="projects-stack">
+            <div class="project-editorial-row actionable-console-row" data-pipeline="SANGRAKSHAK">
+                <div class="p-num">WK-001</div>
+                <div>
+                    <h3 class="p-title">CYBER SENTINEL — CCTV SURVEILLANCE GUARDIAN</h3>
+                    <ul class="p-details" style="opacity:0.9; font-size: 1.05rem; margin-bottom: 15px;">
+                        <li>Built a CCTV surveillance security platform that scans camera networks to detect open ports and live intrusions,
+following object-oriented design for modularity.</li>
+                        <li>Implemented security hardening recommendations to prevent unauthorized access and attacks on connected cameras,
+plus a virtual camera feed for safe testing, with iterative debugging and testing for reliability.</li>
+                    </ul>
+                    <div class="agent-pipeline-tracer" id="console-CYBERSENTINEL"></div>
+                    <a href="https://github.com/rishav-1306/Cyber-Sentinel" target="_blank" class="project-link-anchor">
+                        Repository
+                    </a>
+                </div>
+                <div style="text-align: right;"><span class="dossier-stamp">PYTHON / JAVASCRIPT / REALTIME</span></div>
+            </div>
+
+            <div class="project-editorial-row actionable-console-row" data-pipeline="SUDARSHAN">
+                <div class="p-num">WK-002</div>
+                <div>
+                    <h3 class="p-title">DETECTFORGE AI — STEEL DEFECT ANALYZER</h3>
+                    <ul class="p-details" style="opacity:0.9; font-size: 1.05rem; margin-bottom: 15px;">
+                        <li>Developing an AI-powered computer vision application to detect and classify steel surface defects, architected for
+scalability beyond a single production line.</li>
+                        <li>Built a real-time analytics dashboard and test suite to validate detection accuracy and reduce manual inspection time.</li>
+                    </ul>
+                    <div class="agent-pipeline-tracer" id="console-DETECTFORGE"></div>
+                    <a href="https://github.com/rishav-1306/steel-defect-analyzer" target="_blank" class="project-link-anchor">
+                        Repository
+                    </a>
+                </div>
+                <div style="text-align: right;"><span class="dossier-stamp">PYTORCH / TENSORFLOW / PYTHON / STREAMLIT</span></div>
+            </div>
+
+            <div class="project-editorial-row actionable-console-row" data-pipeline="SWASTH">
+                <div class="p-num">WK-003</div>
+                <div>
+                    <h3 class="p-title">EMBRYOGEN — AI DECISION SUPPORT SYSTEM</h3>
+                    <ul class="p-details" style="opacity:0.9; font-size: 1.05rem; margin-bottom: 15px;">
+                        <li>Built an AI-assisted application for embryo image analysis and classification, with a data visualization interface for
+decision support.</li>
+                        <li>Preprocessed and augmented 4D embryo imaging data to train and validate classification models, improving robustness
+across varied image quality.</li>
+                    </ul>
+                    <div class="agent-pipeline-tracer" id="console-EMBRYOGEN"></div>
+                    <a href="https://github.com/rishav-1306/4dembryogen" target="_blank" class="project-link-anchor">
+                        Repository
+                    </a>
+                </div>
+                <div style="text-align: right;"><span class="dossier-stamp">MAMBA VISION / CNN / PYSIDE</span></div>
+            </div>
+        </div>
+        <div class="slide-signature-stamp">.RISHAV // SYS_AUTH</div>
+    </section>
+
+    <section id="education" class="paper-section">
+        <div class="editorial-grid">
+            <span class="dossier-stamp" style="color: var(--text-dark);">.SYS RECORD 04</span>
+            <h2 class="huge-title" data-scramble>.ACADEMICS</h2>
+
+            <table class="brutal-table">
+                <tr>
+                    <td>INSTITUTION SECTOR</td>
+                    <td>CURRICULUM / FOCUS</td>
+                    <td>TEMPORAL MARKS</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:700; text-transform:uppercase;"><a href="https://en.wikipedia.org/wiki/Siksha_%27O%27_Anusandhan" class="wiki-link" target="_blank" style="color:var(--text-dark); border-color:var(--text-dark);">ITER, Siksha 'O' Anusandhan University</a></td>
+                    <td>B.Tech in COMPUTER SCIENCE AND ENGINEERING</td>
+                    <td>2024 – 2028</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:700; text-transform:uppercase;">DAV PUBLIC SCHOOL</td>
+                    <td>Higher Secondary Certificate Education (CS / Math)</td>
+                    <td>2022 – 2024</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:700; text-transform:uppercase;">TAGORE ACADEMY</td>
+                    <td>Matriculation Certificate Record Summary</td>
+                    <td>2010 – 2022</td>
+                </tr>
+            </table>
+        </div>
+        <div class="slide-signature-stamp">.RISHAV// SYS_AUTH</div>
+    </section>
+
+    <section id="achievements" class="editorial-grid">
+        <span class="dossier-stamp">.SYS RECORD 05</span>
+        <h2 class="huge-title" data-scramble>.LOGS</h2>
+        
+        <table class="brutal-table" style="border-color:rgba(252, 250, 246, 0.1); margin-top:5rem;">
+            <tr style="border-color:rgba(252, 250, 246, 0.15); color:var(--accent-red);">
+                <td>RANK VALUATION</td>
+                <td>COMPETITIVE STAGE TARGET</td>
+                <td>OPERATIONAL DISCOVERY CONTEXT</td>
+            </tr>
+            <tr style="border-color:rgba(252,250,246,0.05)">
+                <td class="rank-cell">[ WINNER ]</td>
+                <td>CUBEX IEEE OITS 2025</td>
+                <td>Delivered an award-winning CCTV surveillance solution recognized for its innovation</td>
+            </tr>
+            <tr style="border-color:rgba(252,250,246,0.05)">
+                <td class="rank-cell">[ 2ND ]</td>
+                <td>PEOPLE'S PROJECT — REDROB'S ONLINE HACKATHON</td>
+                <td>Selected from a pool of 8,000+ engineers to develop an intelligent monitoring solution</td>
+            </tr>
+            <tr style="border-color:rgba(252,250,246,0.05)">
+                <td class="rank-cell">[ 5TH ]</td>
+                <td>OPEN SOURCE CONTRIBUTION INDIA</td>
+                <td>Secured a Top 5 position for contributions to one of India's largest open-source initiatives.</td>
+            </tr>
+            <tr style="border-color:rgba(252,250,246,0.05)">
+                <td class="rank-cell">[ TOP 10 ]</td>
+                <td>SYNCHRONIZE </td>
+                <td>Secured a Top 10 position for contributions to one of India's largest open-source initiatives.</td>
+            </tr>
+        </table>
+        <div class="slide-signature-stamp">.RISHAV // SYS_AUTH</div>
+    </section>
+
+    <footer id="contact" class="editorial-grid" style="padding: 6rem 0 4rem 0;">
+        <div class="contact-box-layout">
+            <span class="dossier-stamp" style="color:var(--accent-red)">.SECURE INTERACTION ROUTE</span>
+            <h2 class="huge-title" style="color:var(--text-light)" data-scramble>ESTABLISH<br>CONTACT</h2>
+            
+            <p style="font-size:1.25rem; margin-top:2.5rem; max-width:750px; color:rgba(252, 250, 246, 0.7); line-height: 1.5; font-weight: 700;">
+                Available for building scalable software, intelligent systems, and production-ready AI applications.
+            </p>
+
+            <div class="secure-link-grid">
+                <a href="mailto:rishav1306singh@gmail.com" class="mask-link-card elastic-magnet">
+                    <span class="mask-label">Channel 01 // Secure Mail</span>
+                    <div class="mask-display-text">Open Mail App <i class="fas fa-arrow-right"></i></div>
+                </a>
+                <a href="tel:+919229590656" class="mask-link-card elastic-magnet">
+                    <span class="mask-label">Channel 02 // Comms Hub</span>
+                    <div class="mask-display-text">Initiate Call Infra <i class="fas fa-arrow-right"></i></div>
+                </a>
+                <a href="https://github.com/rishav-1306" target="_blank" class="mask-link-card elastic-magnet">
+                    <span class="mask-label">Channel 03 // Open Source</span>
+                    <div class="mask-display-text">View Version Repos <i class="fas fa-arrow-right"></i></div>
+                </a>
+                <a href="https://www.linkedin.com/in/rishav-singh13/" target="_blank" class="mask-link-card elastic-magnet">
+                    <span class="mask-label">Channel 04 // Professional</span>
+                    <div class="mask-display-text">Request LinkedIn Profile <i class="fas fa-arrow-right"></i></div>
+                </a>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: 5rem; font-size: 0.8rem; opacity: 0.4; letter-spacing: 1px; padding-bottom: 60px;">
+            © 2026 RISHAV SINGH. SYSTEM PORTFOLIO BUILD FORMAT , ALL RIGHTS RESERVED.
+        </p>
+        <div class="slide-signature-stamp" style="bottom:10px;">.RISHAV // SYS_AUTH</div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // ==========================================
+            // IMPLEMENTATION 1: FLUID CUSTOM CURSOR ENGINE
+            // ==========================================
+            const dot = document.getElementById("cursorDot");
+            const circle = document.getElementById("cursorCircle");
+            let dotX = 0, dotY = 0, circleX = 0, circleY = 0;
+            let cursorVelocity = 1;
+            
+            window.addEventListener("mousemove", (e) => {
+                let prevX = dotX;
+                dotX = e.clientX;
+                dotY = e.clientY;
+                dot.style.left = `${dotX}px`;
+                dot.style.top = `${dotY}px`;
+                
+                let speed = Math.sqrt(Math.pow(dotX - prevX, 2));
+                cursorVelocity = Math.max(1, Math.min(speed * 0.4, 5));
+            });
+
+            function updateCircle() {
+                circleX += (dotX - circleX) * 0.15;
+                circleY += (dotY - circleY) * 0.15;
+                circle.style.left = `${circleX}px`;
+                circle.style.top = `${circleY}px`;
+                requestAnimationFrame(updateCircle);
+            }
+            requestAnimationFrame(updateCircle);
+
+            const interactables = document.querySelectorAll("a, .mask-link-card, button, .dock-link, .wa-brutal-btn, .override-white-card, .hallows-core");
+            interactables.forEach(item => {
+                item.addEventListener("mouseenter", () => {
+                    circle.style.width = "42px";
+                    circle.style.height = "42px";
+                    circle.style.borderColor = "var(--accent-red)";
+                    circle.style.background = "rgba(230, 25, 25, 0.08)";
+                });
+                item.addEventListener("mouseleave", () => {
+                    circle.style.width = "26px";
+                    circle.style.height = "26px";
+                    circle.style.borderColor = "#ffffff";
+                    circle.style.background = "transparent";
+                });
+            });
+
+            // ==========================================
+            // IMPLEMENTATION 2: FPS MONITOR OVERLAY DIAGNOSTIC
+            // ==========================================
+            const fpsDisplay = document.getElementById("fpsDisplay");
+            let lastCalledTime;
+            let fps;
+            function deltaFPSLoop() {
+                if(!lastCalledTime) {
+                    lastCalledTime = performance.now();
+                    fps = 60;
+                } else {
+                    let delta = (performance.now() - lastCalledTime)/1000;
+                    lastCalledTime = performance.now();
+                    fps = Math.round(1/delta);
+                }
+                if (Math.random() > 0.85) {
+                    fpsDisplay.innerText = fps > 60 ? 60 : fps;
+                }
+                requestAnimationFrame(deltaFPSLoop);
+            }
+            requestAnimationFrame(deltaFPSLoop);
+
+
+            // ==========================================
+            // IMPLEMENTATION 3: 3D PERSPECTIVE TILT INFRA
+            // ==========================================
+            const tiles = document.querySelectorAll(".dynamic-tilt");
+            tiles.forEach(tile => {
+                tile.addEventListener("mousemove", (e) => {
+                    const rect = tile.getBoundingClientRect();
+                    const x = e.clientX - rect.left - (rect.width / 2);
+                    const y = e.clientY - rect.top - (rect.height / 2);
+                    const tiltX = (y / (rect.height / 2)) * -12;
+                    const tiltY = (x / (rect.width / 2)) * 12;
+                    tile.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-5px)`;
+                });
+                tile.addEventListener("mouseleave", () => {
+                    tile.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+                });
+            });
+
+
+            // ==========================================
+            // IMPLEMENTATION 4: LIVE EEG FREQUENCY CANVAS
+            // ==========================================
+            const canvas = document.getElementById("eegCanvas");
+            const ctx = canvas.getContext("2d");
+            const card = document.getElementById("eegBentoCard");
+            
+            let animationFrameId;
+            let phase = 0;
+            let intensity = 1; 
+            
+            function resizeCanvas() {
+                if (canvas) {
+                    canvas.width = card.offsetWidth;
+                    canvas.height = card.offsetHeight;
+                }
+            }
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+
+            function drawEEGSignals() {
+                if (!canvas) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = intensity > 1 ? "#e61919" : "#2ec4b6";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                for (let x = 0; x < canvas.width; x++) {
+                    let y = canvas.height / 2 + 
+                            Math.sin(x * 0.02 + phase) * (15 * intensity) + 
+                            Math.sin(x * 0.05 + phase * 2) * (5 * intensity);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                
+                phase += intensity > 1 ? 0.25 : 0.08; 
+                animationFrameId = requestAnimationFrame(drawEEGSignals);
+            }
+            drawEEGSignals();
+
+            if (card) {
+                card.addEventListener("mouseenter", () => intensity = 3.5); 
+                card.addEventListener("mouseleave", () => intensity = 1);
+            }
+
+
+            // ==========================================
+            // IMPLEMENTATION 5: KINETIC ELASTIC MAGNET LINKS
+            // ==========================================
+            const elasticElements = document.querySelectorAll(".elastic-magnet");
+            elasticElements.forEach(el => {
+                el.addEventListener("mousemove", (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - (rect.width / 2);
+                    const y = e.clientY - rect.top - (rect.height / 2);
+                    
+                    el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px) scale(1.02)`;
+                });
+                el.addEventListener("mouseleave", () => {
+                    el.style.transform = "translate(0px, 0px) scale(1)";
+                });
+            });
+
+
+            // ==========================================
+            // IMPLEMENTATION 6: TEXT SCRAMBLE MATRIX ENGINE
+            // ==========================================
+            const scrambleChars = "ΣΘΩ×ØΞΨΠΓΔΛ1010X#@%";
+            const scrambleElements = document.querySelectorAll("[data-scramble]");
+            
+            const observerOptions = { threshold: 0.2 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        runScrambleSequence(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            scrambleElements.forEach(el => observer.observe(el));
+
+            function runScrambleSequence(el) {
+                const originalHTML = el.innerHTML;
+                const originalText = el.innerText;
+                let iterations = 0;
+                
+                const interval = setInterval(() => {
+                    el.innerText = originalText.split("").map((char, index) => {
+                        if (char === " " || char === "\n") return char;
+                        if (index < iterations) return originalText[index];
+                        return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                    }).join("");
+                    
+                    if (iterations >= originalText.length) {
+                        clearInterval(interval);
+                        el.innerHTML = originalHTML;
+                    }
+                    iterations += 1 / 2;
+                }, 30);
+            }
+
+
+            // ===================================================
+            // TOP 0.1% EXTRA 1: WEBGL MATRIX PIPELINE BACKGROUND
+            // ===================================================
+            const mCanvas = document.getElementById("matrixCanvas");
+            const mCtx = mCanvas.getContext("2d");
+            
+            function resizeMatrix() {
+                mCanvas.width = window.innerWidth;
+                mCanvas.height = window.innerHeight;
+            }
+            resizeMatrix();
+            window.addEventListener("resize", resizeMatrix);
+
+            const columns = Math.floor(mCanvas.width / 20);
+            const dropPositions = Array(columns).fill(1);
+
+            function drawMatrixFragments() {
+                mCtx.fillStyle = "rgba(11, 12, 16, 0.05)";
+                mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+                mCtx.fillStyle = "#e61919";
+                mCtx.font = "11px monospace";
+
+                for(let i = 0; i < dropPositions.length; i++) {
+                    const textScramble = scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                    const xCoord = i * 20;
+                    const yCoord = dropPositions[i] * 20;
+
+                    mCtx.fillText(textScramble, xCoord, yCoord);
+
+                    if(yCoord > mCanvas.height && Math.random() > 0.975) {
+                        dropPositions[i] = 0;
+                    }
+                    dropPositions[i] += cursorVelocity * 0.4;
+                }
+            }
+            setInterval(drawMatrixFragments, 33);
+
+
+            // ===================================================
+            // TOP 0.1% EXTRA 2: LIVE ASYNC RAG RUNTIME GENERATOR
+            // ===================================================
+            const consoleRows = document.querySelectorAll(".actionable-console-row");
+            const streams = {
+                SANGRAKSHAK: [
+                    "➔ INGESTING LIVE SURVEILLANCE CRITICAL VIDEO STREAMS...",
+                    "➔ RUNNING OpenCV MULTI-THREADED FRAME CAPTURE ANALYSIS...",
+                    "➔ COMPUTING Bi-LSTM CAUSAL VARIANCE TRANSITIONS...",
+                    "➔ SUCCESS: SIGNAL DEPLOYED TO MONITORING CLUSTERS."
+                ],
+                SUDARSHAN: [
+                    "➔ SCANNING BROADCAST SOURCES INTEGRATING n8n CRON PIPELINE...",
+                    "➔ EXTRACTING MULTI-AGENT COMPREHENSIVE TEXT EMBEDDINGS...",
+                    "➔ INITIATING MATRIX QUERY ACROSS PostgreSQL CLUSTERS...",
+                    "➔ KNOWLEDGE ARBITRATION RESOLVED VIA GEMINI API FACT VALIDATION."
+                ],
+                SWASTH: [
+                    "➔ INTERCEPTING DISTRIBUTED EMERGENCY GPS RADIANTS...",
+                    "➔ GENERATING ENCRYPTED DATA LAYER SHIELDING PARADIGMS...",
+                    "➔ FORCING SECURE HUMAN-IN-THE-LOOP OVERRIDE STEPPING CONTEXTS."
+                ]
+            };
+
+            consoleRows.forEach(row => {
+                const pipelineType = row.getAttribute("data-pipeline");
+                const consoleDisplay = document.getElementById(`console-${pipelineType}`);
+                let streamIndex = 0;
+                let consoleInterval;
+
+                row.addEventListener("mousemove", () => {
+                    if (consoleDisplay.style.display !== "block") {
+                        consoleDisplay.style.display = "block";
+                        consoleDisplay.innerText = "⚡ INITIALIZING RUNTIME DIAGNOSTIC SANDBOX...\n";
+                        
+                        consoleInterval = setInterval(() => {
+                            if(streamIndex < streams[pipelineType].length) {
+                                consoleDisplay.innerText += streams[pipelineType][streamIndex] + "\n";
+                                streamIndex++;
+                            } else {
+                                streamIndex = 0;
+                                consoleDisplay.innerText = "⚡ INITIALIZING RUNTIME DIAGNOSTIC SANDBOX...\n";
+                            }
+                        }, 800);
+                    }
+                });
+
+                row.addEventListener("mouseleave", () => {
+                    clearInterval(consoleInterval);
+                    consoleDisplay.style.display = "none";
+                    consoleDisplay.innerText = "";
+                    streamIndex = 0;
+                });
+            });
+
+
+            // ===================================================
+            // TOP 0.1% EXTRA 3: THEME INTERVERSION ENGINE MATRIX
+            // ===================================================
+            const themeBtn = document.getElementById("themeToggleMatrix");
+            themeBtn.addEventListener("click", () => {
+                document.body.classList.toggle("light-mode-active");
+            });
+        });
+    </script>
+</body>
+</html>
